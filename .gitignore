@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Nuxt
+.nuxt/
+.output/
+dist/
+*.local
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs and cache
+*.log
+.npm
+.eslintcache
+.prettiercache
+
+# IDE / OS
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.idea/
+.vscode/
+
+# Legacy app (referência; specs e código novo ficam na raiz)
+legacy/
+
+# Test / coverage (quando houver)
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
