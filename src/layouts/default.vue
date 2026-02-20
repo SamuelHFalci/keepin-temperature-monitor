@@ -15,12 +15,20 @@ onMounted(() => {
     <header class="border-b border-border px-4 py-3">
       <div class="container mx-auto flex items-center justify-between">
         <h1 class="text-xl font-semibold">Temperature Monitor</h1>
-        <ClientOnly>
-          <ThemeSwitcher />
-          <template #fallback>
-            <div class="h-9 w-9" aria-hidden="true" />
-          </template>
-        </ClientOnly>
+        <div class="flex items-center gap-2">
+          <ClientOnly>
+            <ThemeSwitcher />
+            <template #fallback>
+              <div class="h-9 w-9" aria-hidden="true" />
+            </template>
+          </ClientOnly>
+          <ClientOnly>
+            <UserMenu />
+            <template #fallback>
+              <div class="h-9 w-9" aria-hidden="true" />
+            </template>
+          </ClientOnly>
+        </div>
       </div>
     </header>
     <main class="flex-1 container mx-auto px-4 py-6">
