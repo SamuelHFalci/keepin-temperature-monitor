@@ -9,6 +9,11 @@ module.exports = {
     useCookie: 'readonly',
     useTheme: 'readonly',
     defineNuxtPlugin: 'readonly',
+    definePageMeta: 'readonly',
+    navigateTo: 'readonly',
+    useRoute: 'readonly',
+    useAuth: 'readonly',
+    getResponseStatus: 'readonly',
   },
   extends: [
     'eslint:recommended',
@@ -34,8 +39,8 @@ module.exports = {
     {
       files: [
         'src/error.vue',
-        'src/layouts/default.vue',
-        'src/pages/index.vue',
+        'src/layouts/*.vue',
+        'src/pages/**/*.vue',
         'src/components/ThemeSwitcher.vue',
       ],
       rules: { 'vue/multi-word-component-names': 'off' },

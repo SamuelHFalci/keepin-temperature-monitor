@@ -5,7 +5,7 @@ Projeto Nuxt 3 com TypeScript, Tailwind CSS e [PrimeVue](https://primevue.org/) 
 ## Requisitos
 
 - Node.js 18+ (LTS recomendado)
-- npm (ou pnpm/yarn)
+- **npm** (gerenciador de pacotes do projeto)
 
 ## Setup
 
@@ -15,6 +15,8 @@ npm install
 
 # Copiar variáveis de ambiente (opcional)
 cp .env.example .env
+
+# Para login funcionar, defina no .env a base URL da API (ex.: NUXT_PUBLIC_API_BASE=https://sua-api.com/api)
 ```
 
 ## Desenvolvimento
@@ -24,6 +26,14 @@ npm run dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000).
+
+Se aparecer erro de `#app-manifest` ou build quebrado, limpe o cache e gere de novo o `.nuxt`:
+
+```bash
+rm -rf .nuxt node_modules/.cache node_modules/.vite
+npm run postinstall
+npm run dev
+```
 
 ## Build e preview
 

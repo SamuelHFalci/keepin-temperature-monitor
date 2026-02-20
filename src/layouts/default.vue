@@ -1,9 +1,26 @@
+<script setup lang="ts">
+import { LOGIN_PATH } from '~/constants/auth'
+
+const auth = useAuth()
+
+onMounted(() => {
+  if (!auth.value.isLoggedIn) {
+    navigateTo(LOGIN_PATH, { replace: true })
+  }
+})
+</script>
+
 <template>
   <div class="min-h-screen flex flex-col bg-background text-foreground">
     <header class="border-b border-border px-4 py-3">
       <div class="container mx-auto flex items-center justify-between">
         <h1 class="text-xl font-semibold">Temperature Monitor</h1>
-        <ThemeSwitcher />
+        <ClientOnly>
+          <ThemeSwitcher />
+          <template #fallback>
+            <div class="h-9 w-9" aria-hidden="true" />
+          </template>
+        </ClientOnly>
       </div>
     </header>
     <main class="flex-1 container mx-auto px-4 py-6">

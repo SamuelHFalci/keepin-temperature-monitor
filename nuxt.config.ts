@@ -8,6 +8,12 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
+  runtimeConfig: {
+    public: {
+      /** Base URL da API. Override com NUXT_PUBLIC_API_BASE (ex.: backend local + WebSocket depois). */
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'https://dashboard.autoitec.com.br/api',
+    },
+  },
   app: {
     head: {
       title: 'Temperature Monitor',
@@ -25,7 +31,7 @@ export default defineNuxtConfig({
     },
   },
   modules: ['@nuxtjs/tailwindcss'],
-  css: ['~/assets/css/main.css', 'primeicons/primeicons.css'],
+  css: ['~/assets/css/main.css'],
   build: {
     transpile: ['primevue'],
   },

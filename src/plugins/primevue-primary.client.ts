@@ -4,38 +4,37 @@
  */
 import { updatePrimaryPalette, palette } from '@primeuix/styled'
 
+function getCookie(name: string): string | undefined {
+  if (typeof document === 'undefined') return undefined
+  const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'))
+  return m ? decodeURIComponent(m[1]) : undefined
+}
+
 export default defineNuxtPlugin((nuxtApp) => {
   const primaryStyleVersion = ref(0)
 
   nuxtApp.provide('primaryStyleVersion', primaryStyleVersion)
 
+  function applyPrimaryToPrimeVue(hexColor: string) {
+    updatePrimaryPalette(palette(hexColor))
+    primaryStyleVersion.value += 1
+  }
+
+  function syncFromCookies() {
+    const theme = getCookie('temperature-monitor-theme')
+    const resolved =
+      theme === 'system' || !theme
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+        : theme
+    const primaryLight = getCookie('temperature-monitor-primary-light') ?? '#00eeff'
+    const primaryDark = getCookie('temperature-monitor-primary-dark') ?? '#007d94'
+    const color = resolved === 'dark' ? primaryDark : primaryLight
+    applyPrimaryToPrimeVue(color)
+  }
+
   try {
-    function getCookie(name: string): string | undefined {
-      const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'))
-      return m ? decodeURIComponent(m[1]) : undefined
-    }
-
-    function applyPrimaryToPrimeVue(hexColor: string) {
-      updatePrimaryPalette(palette(hexColor))
-      // Não removemos os <style>: o bloco comum (variáveis --p-*) é compartilhado; ao re-montar
-      // os botões eles injetam novos estilos que sobrescrevem. Remover tudo quebra as variáveis.
-      primaryStyleVersion.value += 1
-    }
-
-    function syncFromCookies() {
-      const theme = getCookie('temperature-monitor-theme')
-      const resolved =
-        theme === 'system' || !theme
-          ? window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light'
-          : theme
-      const primaryLight = getCookie('temperature-monitor-primary-light') ?? '#00eeff'
-      const primaryDark = getCookie('temperature-monitor-primary-dark') ?? '#007d94'
-      const color = resolved === 'dark' ? primaryDark : primaryLight
-      applyPrimaryToPrimeVue(color)
-    }
-
     nuxtApp.hook('app:mounted', () => {
       syncFromCookies()
     })
